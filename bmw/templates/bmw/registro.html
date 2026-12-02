@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear cuenta | MotoSport</title>
+    <link rel="stylesheet" href="{% static 'bmw/css/style.css' %}">
+</head>
+<body>
+    <main>
+        <form method="post" class="formulario-crud">
+            {% csrf_token %}
+
+            <h1 style="color: white;">Crear cuenta</h1>
+
+            {{ form.as_p }}
+
+            <button type="submit">Registrarme</button>
+
+            <p>
+                ¿Ya tienes una cuenta?
+                <a href="{% url 'login' %}" style="color: white;">Iniciar sesión</a>
+            </p>
+        </form>
+    </main>
+</body>
+</html>

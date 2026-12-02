@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión | Motos</title>
+    <link rel="stylesheet" href="{% static 'bmw/css/style.css' %}">
+</head>
+
+<body>
+    <main>
+        <form class="formulario-crud" method="post">
+            {% csrf_token %}
+
+            <h1 style="color: white;">Iniciar sesión</h1>
+
+            {% for error in form.non_field_errors %}
+            <p role="alert">{{ error }}</p>
+            {% endfor %}
+
+            <p>
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {% for error in form.username.errors %}
+                <span role="alert">{{ error }}</span>
+                {% endfor %}
+            </p>
+
+            <p>
+                {{ form.password.label_tag }}
+                {{ form.password }}
+                {% for error in form.password.errors %}
+                <span role="alert">{{ error }}</span>
+                {% endfor %}
+            </p>
+
+            {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+            
+                 <a href="{% url 'registro' %}" style="color: white;">Registrarme</a>
+
+            
+            <button type="submit">Entrar</button>
+        </form>
+    </main>
+</body>
+
+</html>

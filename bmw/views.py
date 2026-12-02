@@ -4,12 +4,15 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import marca, moto, resena
 from .forms import MarcaForm, MotoForm, ResenaForm
 from .freegames import obtener_juegos
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.shortcuts import redirect, render
 
 
 # ==================================
 # PAGINA PRINCIPAL
 # ==================================
-
+@login_required
 def index(request):
     return render(request, 'bmw/index.html')
 
@@ -17,7 +20,7 @@ def index(request):
 # ==================================
 # PAGINA DE VIDEOJUEGOS
 # ==================================
-
+@login_required
 def videojuegos(request):
 
     juegos = obtener_juegos()
@@ -46,6 +49,7 @@ def videojuegos(request):
 # ==================================
 
 # LISTAR MARCAS
+@login_required
 def lista_marcas(request):
 
     marcas = marca.objects.all()
@@ -58,6 +62,7 @@ def lista_marcas(request):
 
 
 # CREAR MARCA
+@login_required
 def crear_marca(request):
 
     if request.method == 'POST':
@@ -79,6 +84,8 @@ def crear_marca(request):
 
 
 # EDITAR MARCA
+
+@login_required
 def editar_marca(request, marca_id):
 
     objeto = get_object_or_404(marca, id=marca_id)
@@ -108,6 +115,7 @@ def editar_marca(request, marca_id):
 
 
 # ELIMINAR MARCA
+@login_required
 def eliminar_marca(request, marca_id):
 
     objeto = get_object_or_404(marca, id=marca_id)
@@ -128,6 +136,7 @@ def eliminar_marca(request, marca_id):
 # ==================================
 
 # LISTAR MOTOS
+@login_required
 def lista_motos(request):
 
     motos = moto.objects.select_related('marca').all()
@@ -140,6 +149,7 @@ def lista_motos(request):
 
 
 # CREAR MOTO
+@login_required
 def crear_moto(request):
 
     if request.method == 'POST':
@@ -161,6 +171,7 @@ def crear_moto(request):
 
 
 # EDITAR MOTO
+@login_required
 def editar_moto(request, moto_id):
 
     objeto = get_object_or_404(moto, id=moto_id)
@@ -190,6 +201,7 @@ def editar_moto(request, moto_id):
 
 
 # ELIMINAR MOTO
+@login_required
 def eliminar_moto(request, moto_id):
 
     objeto = get_object_or_404(moto, id=moto_id)
@@ -285,3 +297,15 @@ def eliminar_resena(request, resena_id):
         'bmw/eliminar_resena.html',
         {'resena': objeto}
     )
+
+def registro(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("login")
+    else:
+        form = UserCreationForm()
+
+    return render(request, "bmw/registro.html", {"form": form})
